@@ -391,3 +391,50 @@
 .day.ouvert .toggle-icon {
     transform: translateY(-50%) rotate(180deg);
 }
+
+// backup des datas
+
+/* SAUVEGARDE DES DONNEES */
+
+.backupSection {
+  padding: 16px;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.backupSection h3 {
+  text-align: center;
+  color: $waiting;
+}
+
+.backupSection button,
+.backupSection label {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 16px 8px;
+  border: none;
+  text-align: center;
+  font-family: "Orbitron", sans-serif;
+  font-size: 0.9em;
+  color: $text-secondary;
+  cursor: pointer;
+}
+
+.backupSection {
+    #exportBackup {
+            background: $service;
+    }
+    #shareBackup {
+        background: $rest;
+    }
+    label {
+        background: $drive;
+    }
+}
+
+.backupSection p {
+  font-size: 0.8em;
+  text-align: center;
+  color: $text-main;
+}

@@ -56,6 +56,27 @@
 
       <section class="daysContainer"></section>
 
+      <!-- section backup des datas -->
+      <section class="backupSection">
+        <h3>Sauvegarde des données</h3>
+
+        <button id="exportBackup" type="button">EXPORTER MES DONNÉES</button>
+
+        <label for="importBackup"> IMPORTER UNE SAUVEGARDE </label>
+
+        <input
+          type="file"
+          id="importBackup"
+          accept=".json,application/json"
+          hidden
+        />
+
+        <p>
+          Pensez à exporter régulièrement vos données pour éviter toute perte
+          d'historique.
+        </p>
+      </section>
+
       <footer>
         <nav>
           <ul>
@@ -107,5 +128,6 @@
       </footer>
     </main>
     <script type="module" src="./js/week.js"></script>
+    <script type="module" src="./js/utils/backup.js"></script>
   </body>
 </html>
