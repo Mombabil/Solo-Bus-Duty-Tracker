@@ -8,12 +8,8 @@ async function loadDatas() {
 
     const datas = await response.json();
 
-    // trie les datas par ordre alphabétique
-    datas.sort((a, b) =>
-      a.nom.localeCompare(b.nom, "fr", {
-        sensitivity: "base",
-      }),
-    );
+    // trie les datas par numéro de service
+    datas.sort((a, b) => Number(a.numero) - Number(b.numero));
 
     const scholarListRoad = document.querySelector(".scholarListRoad");
     const occasionalListRoad = document.querySelector(".occasionalListRoad");
@@ -22,10 +18,19 @@ async function loadDatas() {
       const div = document.createElement("div");
       div.classList.add("road-item");
 
+      // numero de ligne
+      const itemNumber = document.createElement("h3");
+      itemNumber.className = "roadNumber";
+      itemNumber.textContent = data.numero ? data.numero : "00000";
+      div.appendChild(itemNumber);
+
+      // nom de la ligne
       const itemTitle = document.createElement("h3");
+      itemTitle.className = "roadName";
       itemTitle.textContent = data.nom;
       div.appendChild(itemTitle);
 
+      // bouton d'itinéraires
       const divButtons = document.createElement("div");
       divButtons.className = "divButtons";
 
@@ -65,7 +70,9 @@ async function loadDatas() {
       });
       div.appendChild(divButtons);
 
+      // commentaire de la ligne
       const commentaire = document.createElement("span");
+      commentaire.className = "roadCommentary";
       commentaire.textContent = data.commentaire;
 
       div.appendChild(commentaire);

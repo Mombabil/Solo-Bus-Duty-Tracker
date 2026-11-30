@@ -1,78 +1,141 @@
 @import "./settings";
 
-body{
+body {
     position: relative;
 
-    .listRoad{
-        h3{
+    .listRoad {
+        h3 {
             text-align: center;
             text-transform: uppercase;
             color: $waiting;
         }
+
         width: 90%;
         // max-height: 400px;
         overflow: auto;
         // z-index: 1000;
         background: $bg-panel;
         color: $text-main;
-        font-family: "Inter", sans-serif;
+        font-family: "Inter",
+        sans-serif;
         padding: 10px;
         border-radius: 4px;
     }
-    .road-item {
-        padding: 8px;
-        cursor: pointer;
-        background: $border-soft;
-        color: $text-main;
-        display: grid;
-        grid-template-columns: 55% 45%;
-        justify-content: space-between;
-        align-items: center;
-        .divButtons{
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            justify-content: space-between;
-        }
 
-        h3{
-            margin: 0 0 4px 0;
-            font-size: 0.7em;
-            text-align: left;
-            font-family: "Inter", sans-serif;
-        }
-        button{
-            font-size: 0.8em;
-            margin: 0 3px;
-            border: none;
-        }
-        a{
-            text-decoration: none;
-            color: $bg-main;
-        }
-        .leftButtons, .rightButtons {
-            display: flex;
-            flex-direction: column;
-            gap: 3px;
-        }
-        .morningButton{
-            background: $service;
-        }
-        .eveningButton{
-            background: $waiting;
-        }
-        span{
-            font-size: 0.6em;
-        }
-    }
-    .occasionalListRoad{
-        .road-item{
-            grid-template-columns: 50% 50%;
-            .divButtons{
-                grid-template-columns: 1fr;
+    .scholarListRoad {
+        .road-item {
+            padding: 8px;
+            cursor: pointer;
+            background: $border-soft;
+            color: $text-main;
+            display: grid;
+            justify-content: flex-start;
+            grid-template-areas:
+                "number name"
+                "commentary commentary"
+                "buttons buttons";
+            grid-template-columns: 10% 90%;
+            align-items: center;
+            margin-bottom: 10px;
+
+            .roadNumber {
+                grid-area: number;
+            }
+
+            .roadName {
+                grid-area: name;
+            }
+
+            .roadCommentary {
+                grid-area: commentary;
+                padding-bottom: 8px;
+
+            }
+
+            .divButtons {
+                grid-area: buttons;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                justify-content: space-between;
+            }
+
+            h3 {
+                margin: 0 0 4px 0;
+                font-size: 0.7em;
+                text-align: left;
+                font-family: "Inter", sans-serif;
+            }
+
+            button {
+                font-size: 0.8em;
+                margin: 0 3px;
+                border: none;
+            }
+
+            a {
+                text-decoration: none;
+                color: $bg-main;
+            }
+
+            .leftButtons,
+            .rightButtons {
+                display: flex;
+                flex-direction: column;
+                gap: 3px;
+            }
+
+            .morningButton {
+                background: $service;
+            }
+
+            .eveningButton {
+                background: $waiting;
+            }
+
+            span {
+                font-size: 0.6em;
             }
         }
-        button{
-            width: 100%;
+    }
+
+    .occasionalListRoad {
+        .road-item {
+            padding: 8px;
+            cursor: pointer;
+            background: $border-soft;
+            color: $text-main;
+            display: grid;
+            grid-template-columns: 50% 50%;
+            margin-bottom: 10px;
+
+            .roadNumber {
+                display: none;
+            }
+            .divButtons {
+                grid-template-columns: 1fr;
+            }
+
+
+            h3 {
+                margin: 0 0 4px 0;
+                font-size: 0.7em;
+                text-align: left;
+                font-family: "Inter", sans-serif;
+            }
+
+            button {
+                font-size: 0.8em;
+                border: none;
+                width: 100%;
+            }
+
+            a {
+                text-decoration: none;
+                color: $bg-main;
+            }
+            span {
+                font-size: 0.6em;
+            }
         }
     }
 }

@@ -138,56 +138,94 @@ body .listRoad {
   padding: 10px;
   border-radius: 4px;
 }
-body .road-item {
+body .scholarListRoad .road-item {
   padding: 8px;
   cursor: pointer;
   background: hsl(235, 40%, 45%);
   color: hsl(0, 0%, 100%);
   display: grid;
-  grid-template-columns: 55% 45%;
-  justify-content: space-between;
+  justify-content: flex-start;
+  grid-template-areas: "number name" "commentary commentary" "buttons buttons";
+  grid-template-columns: 10% 90%;
   align-items: center;
+  margin-bottom: 10px;
 }
-body .road-item .divButtons {
+body .scholarListRoad .road-item .roadNumber {
+  grid-area: number;
+}
+body .scholarListRoad .road-item .roadName {
+  grid-area: name;
+}
+body .scholarListRoad .road-item .roadCommentary {
+  grid-area: commentary;
+  padding-bottom: 8px;
+}
+body .scholarListRoad .road-item .divButtons {
+  grid-area: buttons;
   display: grid;
   grid-template-columns: 1fr 1fr;
   justify-content: space-between;
 }
-body .road-item h3 {
+body .scholarListRoad .road-item h3 {
   margin: 0 0 4px 0;
   font-size: 0.7em;
   text-align: left;
   font-family: "Inter", sans-serif;
 }
-body .road-item button {
+body .scholarListRoad .road-item button {
   font-size: 0.8em;
   margin: 0 3px;
   border: none;
 }
-body .road-item a {
+body .scholarListRoad .road-item a {
   text-decoration: none;
   color: hsl(235, 78%, 13%);
 }
-body .road-item .leftButtons, body .road-item .rightButtons {
+body .scholarListRoad .road-item .leftButtons,
+body .scholarListRoad .road-item .rightButtons {
   display: flex;
   flex-direction: column;
   gap: 3px;
 }
-body .road-item .morningButton {
+body .scholarListRoad .road-item .morningButton {
   background: hsl(109, 71%, 38%);
 }
-body .road-item .eveningButton {
+body .scholarListRoad .road-item .eveningButton {
   background: hsl(46, 91%, 50%);
 }
-body .road-item span {
+body .scholarListRoad .road-item span {
   font-size: 0.6em;
 }
 body .occasionalListRoad .road-item {
+  padding: 8px;
+  cursor: pointer;
+  background: hsl(235, 40%, 45%);
+  color: hsl(0, 0%, 100%);
+  display: grid;
   grid-template-columns: 50% 50%;
+  margin-bottom: 10px;
+}
+body .occasionalListRoad .road-item .roadNumber {
+  display: none;
 }
 body .occasionalListRoad .road-item .divButtons {
   grid-template-columns: 1fr;
 }
-body .occasionalListRoad button {
+body .occasionalListRoad .road-item h3 {
+  margin: 0 0 4px 0;
+  font-size: 0.7em;
+  text-align: left;
+  font-family: "Inter", sans-serif;
+}
+body .occasionalListRoad .road-item button {
+  font-size: 0.8em;
+  border: none;
   width: 100%;
+}
+body .occasionalListRoad .road-item a {
+  text-decoration: none;
+  color: hsl(235, 78%, 13%);
+}
+body .occasionalListRoad .road-item span {
+  font-size: 0.6em;
 }/*# sourceMappingURL=itineraries.css.map */
