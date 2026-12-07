@@ -179,3 +179,23 @@
         }
     }
 }
+
+.emergencyNumbers{
+    ul{
+                list-style-type: none;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                margin: 5px 0;
+                padding: 0;
+                gap: 20px;
+                li{
+                    transition: transform 0.2s ease-in-out;
+                    svg{
+                        width: 40px;
+                        fill: $glow-yellow;
+                        transition: fill 0.1s ease-in-out;
+                    }
+                }
+            }
+}

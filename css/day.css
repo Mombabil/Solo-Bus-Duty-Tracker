@@ -286,4 +286,22 @@ body .container footer ul li svg {
 }
 .dayJournal .resumeOfActivities li span:nth-child(2) {
   color: hsl(46, 91%, 50%);
+}
+
+.emergencyNumbers ul {
+  list-style-type: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 5px 0;
+  padding: 0;
+  gap: 20px;
+}
+.emergencyNumbers ul li {
+  transition: transform 0.2s ease-in-out;
+}
+.emergencyNumbers ul li svg {
+  width: 40px;
+  fill: hsl(46, 100%, 60%);
+  transition: fill 0.1s ease-in-out;
 }/*# sourceMappingURL=day.css.map */

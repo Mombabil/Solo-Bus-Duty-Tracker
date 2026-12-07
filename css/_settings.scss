@@ -164,11 +164,11 @@ body{
                             fill: $glow-blue;
                         }
                     }
-                    svg{
-                        width: 40px;
-                        fill: $glow-yellow;
-                        transition: fill 0.1s ease-in-out;
-                    }
+                        svg{
+                            width: 40px;
+                            fill: $glow-yellow;
+                            transition: fill 0.1s ease-in-out;
+                        }
                 }
             }
         }

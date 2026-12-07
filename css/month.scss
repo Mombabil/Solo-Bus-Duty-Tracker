@@ -1,0 +1,36 @@
+@import "./settings";
+.formMonth {
+    max-width: 75%;
+    width: 100%;
+    margin: 0 auto;
+    background: $bg-secondary;
+    border-bottom-left-radius: 45px;
+    border-bottom-right-radius: 45px;
+    border: 2px solid $border-soft;
+    border-top: none;
+    text-align: center;
+    color: $text-secondary;
+    padding: 8px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    select {
+        max-width: 50%;
+        width: 100%;
+        margin: 0 auto;
+        padding: 6px 4px;
+        font-size: 1em;
+        text-align: left;
+        border: none;
+        color: $text-main;
+        background: $bg-secondary;
+        font-family: "Inter", sans-serif;
+    }
+}
+
+section{
+    *{
+        text-align: center;
+    }
+}
