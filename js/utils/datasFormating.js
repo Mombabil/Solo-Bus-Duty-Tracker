@@ -85,7 +85,10 @@ export const groupDaysByWeeks = (days) => {
       };
     }
 
-    weeks[weekId].days.push(day);
+    weeks[weekId].days.push({
+      ...day,
+      year: year,
+    });
   });
 
   return weeks;
