@@ -317,6 +317,56 @@
         }
     }
 
+    .addActivityForm{
+        display: grid;
+        grid-template-areas: 
+        "title title title"
+        "type time submit";
+        gap: 10px;
+        align-items: center;
+        font-family: "Inter", sans-serif;
+        h3 {
+            grid-area: title;
+            margin: 10px 0 0 0;
+            font-size: 1.1em;
+            text-align: center;
+        }
+        select {
+            grid-area: type;
+            border: none;
+            height: 20px;
+        }
+        .activity-times {
+            grid-area: time;
+            input {
+                height: 20px;
+                border: none;
+            }
+        }
+        button {
+                    grid-area: submit;
+                    border: none;
+                    background: transparent;
+                    width: 30px;
+                    height: 30px;
+                    cursor: pointer;
+                    position: relative;
+
+                    svg {
+                        width: 20px;
+                        height: 20px;
+                        fill: $waiting;
+                        position: absolute;
+                        top: 5px;
+                        right: 5px;
+                        z-index: 0;
+                        // gestion mobile
+                        pointer-events: none;
+                        touch-action: manipulation;
+                    }
+                }
+    }
+
     .dayRecap {
         max-width: 90%;
         width: 100%;

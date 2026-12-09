@@ -183,6 +183,78 @@ const getDayAmplitude = (datas) => {
   return toHHMM(calcAmp(minStart, maxEnd));
 };
 
+// AJOUT D'UNE ACTIVITÉ À UNE JOURNÉE
+const addActivity = (dayId, activity) => {
+  const newDays = state.days.map((day) => {
+    if (day.id !== dayId) return day;
+
+    // Création d'un identifiant unique
+    let newId = Date.now();
+
+    while (day.datas.some((data) => data.id === newId)) {
+      newId++;
+    }
+
+    const newActivity = {
+      id: newId,
+      start: `${activity.start}:00`,
+      end: `${activity.end}:00`,
+      amplitude: toHHMM(calcAmp(activity.start, activity.end)),
+      isFinished: true,
+      type: activity.type,
+      detail: activity.detail,
+      isEditing: false,
+    };
+
+    // Ajout et classement chronologique
+    const updateDatas = [...day.datas, newActivity].sort((a, b) =>
+      a.start.localeCompare(b.start),
+    );
+
+    // Recalcul des totaux
+    const totals = getTotalsByType(updateDatas);
+    const amplitude = getDayAmplitude(updateDatas);
+
+    return {
+      ...day,
+      start: updateDatas[0].start,
+      end: updateDatas[updateDatas.length - 1].end,
+      datas: updateDatas,
+      totals,
+      amplitude,
+    };
+  });
+
+  setState({ days: newDays });
+};
+// SUPPRESSION D'UNE ACTIVITÉ
+const deleteActivity = (dayId, dataId) => {
+  const newDays = state.days.map((day) => {
+    if (day.id !== dayId) return day;
+
+    // Suppression de l'activité
+    const updateDatas = day.datas.filter((data) => data.id !== dataId);
+
+    // Recalcul des totaux
+    const totals = getTotalsByType(updateDatas);
+    const amplitude = getDayAmplitude(updateDatas);
+
+    const starts = updateDatas.map((data) => data.start);
+    const ends = updateDatas.map((data) => data.end);
+
+    return {
+      ...day,
+      start: starts.length ? starts.sort()[0] : "00:00:00",
+      end: ends.length ? ends.sort().reverse()[0] : "00:00:00",
+      datas: updateDatas,
+      totals,
+      amplitude,
+    };
+  });
+
+  setState({ days: newDays });
+};
+
 let jourOuvertId = null;
 // LE RENDER
 // .dayRecap dans une fonction pour alléger le render()
@@ -346,10 +418,79 @@ const createDayArticle = (day) => {
 
     // ----- FIN DE PARTIE CONCERNE PAR L'EDIT DE DATAS -----
 
+    // TEST -----
+    // Bouton de suppression
+    const deleteBtn = document.createElement("button");
+
+    deleteBtn.classList.add("deleteActivityBtn");
+    deleteBtn.dataset.dayId = day.id;
+    deleteBtn.dataset.dataId = data.id;
+
+    deleteBtn.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M232.7 69.9C237.1 56.8 249.3 48 263.1 48L377 48C390.8 48 403 56.8 407.4 69.9L416 96L512 96C529.7 96 544 110.3 544 128C544 145.7 529.7 160 512 160L128 160C110.3 160 96 145.7 96 128C96 110.3 110.3 96 128 96L224 96L232.7 69.9zM128 208L512 208L512 512C512 547.3 483.3 576 448 576L192 576C156.7 576 128 547.3 128 512L128 208zM216 272C202.7 272 192 282.7 192 296L192 488C192 501.3 202.7 512 216 512C229.3 512 240 501.3 240 488L240 296C240 282.7 229.3 272 216 272zM320 272C306.7 272 296 282.7 296 296L296 488C296 501.3 306.7 512 320 512C333.3 512 344 501.3 344 488L344 296C344 282.7 333.3 272 320 272zM424 272C410.7 272 400 282.7 400 296L400 488C400 501.3 410.7 512 424 512C437.3 512 448 501.3 448 488L448 296C448 282.7 437.3 272 424 272z"/></svg>`;
+
+    time.appendChild(deleteBtn);
+    // ----- TEST
+
     type.appendChild(time);
 
     detail.appendChild(type);
   });
+
+  // TEST -----
+  // FORMULAIRE D'AJOUT D'ACTIVITÉ
+  const addForm = document.createElement("form");
+  addForm.classList.add("addActivityForm");
+
+  // a corriger proprement
+  addForm.innerHTML = `
+  <h3>Ajouter une activité ?</h3>
+
+  <select name="type" required>
+    <option value="work">Conduite / Travail</option>
+    <option value="waiting">Attente sur place</option>
+    <option value="rest">Repos interservices</option>
+  </select>
+
+  <div class="activity-times">
+    <label>
+      De : 
+      <input type="time" name="start" required>
+    </label>
+
+    <label>
+      A : 
+      <input type="time" name="end" required>
+    </label>
+  </div>
+
+  <button type="submit"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><!--!Font Awesome Free v7.3.1 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free Copyright 2026 Fonticons, Inc.--><path d="M192 64C156.7 64 128 92.7 128 128L128 368L310.1 368L279.1 337C269.7 327.6 269.7 312.4 279.1 303.1C288.5 293.8 303.7 293.7 313 303.1L385 375.1C394.4 384.5 394.4 399.7 385 409L313 481C303.6 490.4 288.4 490.4 279.1 481C269.8 471.6 269.7 456.4 279.1 447.1L310.1 416.1L128 416.1L128 512.1C128 547.4 156.7 576.1 192 576.1L448 576.1C483.3 576.1 512 547.4 512 512.1L512 234.6C512 217.6 505.3 201.3 493.3 189.3L386.7 82.7C374.7 70.7 358.5 64 341.5 64L192 64zM453.5 240L360 240C346.7 240 336 229.3 336 216L336 122.5L453.5 240z"/></svg></button>
+`;
+
+  addForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(addForm);
+
+    const selectType = addForm.querySelector('select[name="type"]');
+
+    const activity = {
+      type: formData.get("type"),
+      detail: selectType.selectedOptions[0].textContent.trim(),
+      start: formData.get("start"),
+      end: formData.get("end"),
+    };
+
+    // Vérification des horaires
+    if (activity.end <= activity.start) {
+      alert("L'heure de fin doit être supérieure à l'heure de début.");
+      return;
+    }
+
+    addActivity(day.id, activity);
+  });
+
+  detail.appendChild(addForm);
+  // ----- TEST
 
   // on l'ajoute dans article a la suite de title
   article.appendChild(detail);
@@ -463,6 +604,19 @@ currentDate.addEventListener("change", (e) => {
 
 // passage du mode lecture au mode edit des datas
 daysContainer.addEventListener("click", (e) => {
+  // delete
+  const btnDelete = e.target.closest(".deleteActivityBtn");
+
+  if (btnDelete) {
+    const dayId = Number(btnDelete.dataset.dayId);
+    const dataId = Number(btnDelete.dataset.dataId);
+
+    if (!confirm("Supprimer cette activité ?")) return;
+
+    deleteActivity(dayId, dataId);
+    return;
+  }
+  // edit
   const btnEdit = e.target.closest(".editBtn");
   if (!btnEdit) return;
 
