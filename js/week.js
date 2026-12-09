@@ -37,7 +37,7 @@ const setState = (newState) => {
   saveDays(state.days);
   saveWeeks(state.weeks);
 
-  render(Number(currentDate.value));
+  render(currentDate.value);
 };
 
 // creation du storage des semaines
@@ -47,6 +47,8 @@ const updateWeeklyStorage = (days) => {
 
   // 2. Regroupement par semaine
   const groupedWeeks = groupDaysByWeeks(finishedDays);
+
+  console.log(groupedWeeks);
 
   // 3. Transformation en tableau et tri chronologique
   const weeklyData = Object.values(groupedWeeks).sort(
@@ -70,11 +72,11 @@ const today = new Date();
 const currentWeek = getCurrentWeek(today);
 
 const getWeek = (st) => {
-  const weeks = st.days.map((day) => day.week);
+  const weeks = st.weeks.map((week) => week.weekId);
 
-  // renvoie seulement les semaines uniques
   return [...new Set(weeks)];
 };
+
 const createListOfWeeks = (defaultWeek) => {
   currentDate.innerHTML = "";
 
@@ -84,12 +86,18 @@ const createListOfWeeks = (defaultWeek) => {
     listOfWeek.push(defaultWeek);
   }
 
-  listOfWeek.forEach((w) => {
-    const opt = document.createElement("option");
-    opt.value = w;
-    opt.textContent = w === currentWeek ? w + " (actuelle)" : w;
+  listOfWeek.sort();
 
-    if (w === defaultWeek) {
+  listOfWeek.forEach((weekId) => {
+    const opt = document.createElement("option");
+
+    opt.value = weekId;
+
+    const [year, week] = weekId.split("-W");
+
+    opt.textContent = `S${Number(week)} - ${year}`;
+
+    if (weekId === defaultWeek) {
       opt.selected = true;
     }
 
@@ -390,12 +398,14 @@ const createRecapItem = (label, value, className) => {
 
   return li;
 };
-const render = (week) => {
+const render = (weekId) => {
   // on recupere toutes les journées qui ont la même semaine que la semaine en cours
-  const daysOfSelectedWeek = state.days.filter((day) => day.week === week);
+  const daysOfSelectedWeek = state.days.filter(
+    (day) => `${day.year}-W${String(day.week).padStart(2, "0")}` === weekId,
+  );
 
   // weekRecapContainer -----
-  const selectedWeek = state.weeks.find((w) => w.week === week);
+  const selectedWeek = state.weeks.find((week) => week.weekId === weekId);
 
   if (selectedWeek) {
     driveTime.textContent = selectedWeek.totals.work.replace(":", "h");
@@ -448,7 +458,7 @@ currentDate.addEventListener("change", (e) => {
   console.log("Nouvelle semaine sélectionnée :", selectedWeek);
 
   // mettre à jour l'affichage selon la semaine choisie
-  render(Number(selectedWeek));
+  render(selectedWeek);
 });
 
 // passage du mode lecture au mode edit des datas
@@ -483,7 +493,7 @@ daysContainer.addEventListener("click", (e) => {
 
   data.isEditing = !data.isEditing;
 
-  render(Number(currentDate.value));
+  render(currentDate.value);
 });
 
 // ----- Creation de l'affichage des journées
@@ -497,8 +507,10 @@ function init() {
     console.error("Erreur lors du chargement des données");
   }
 
-  createListOfWeeks(currentWeek);
-  render(currentWeek);
+  const currentWeekKey = `${today.getFullYear()}-W${String(currentWeek).padStart(2, "0")}`;
+
+  createListOfWeeks(currentWeekKey);
+  render(currentWeekKey);
 }
 
 init();
