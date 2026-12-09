@@ -71,12 +71,15 @@ export const groupDaysByWeeks = (days) => {
   const weeks = {};
 
   days.forEach((day) => {
-    const weekId = `${day.year}-W${String(day.week).padStart(2, "0")}`;
+    // Si l'année est absente, on la récupère depuis la date
+    const year = day.year ?? Number(day.date.split("/")[2]);
+
+    const weekId = `${year}-W${String(day.week).padStart(2, "0")}`;
 
     if (!weeks[weekId]) {
       weeks[weekId] = {
         weekId: weekId,
-        year: day.year,
+        year: year,
         week: day.week,
         days: [],
       };
