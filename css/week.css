@@ -321,6 +321,9 @@ body .container footer ul li svg {
   height: 30px;
   border-bottom: 1px solid hsl(235, 40%, 45%);
 }
+.day .dayDetail .type p:nth-child(2) {
+  max-width: 40%;
+}
 .day .dayDetail .type .title {
   display: flex;
   justify-content: flex-start;

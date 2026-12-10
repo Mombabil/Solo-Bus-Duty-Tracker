@@ -227,7 +227,9 @@
             gap: 12px;
             height: 30px;
             border-bottom: 1px solid $border-soft;
-
+            p:nth-child(2){
+                max-width: 40%;
+            }
             .title {
                 display: flex;
                 justify-content: flex-start;
