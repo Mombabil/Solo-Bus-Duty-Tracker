@@ -321,7 +321,8 @@
         display: grid;
         grid-template-areas: 
         "title title title"
-        "type time submit";
+        "type type submit"
+        "time time submit";
         gap: 10px;
         align-items: center;
         font-family: "Inter", sans-serif;
@@ -338,6 +339,8 @@
         }
         .activity-times {
             grid-area: time;
+            display: flex;
+            justify-content: space-between;
             input {
                 height: 20px;
                 border: none;
@@ -347,18 +350,16 @@
                     grid-area: submit;
                     border: none;
                     background: transparent;
-                    width: 30px;
-                    height: 30px;
                     cursor: pointer;
                     position: relative;
+                    display: flex;
+                    align-items: center;
+                    justify-content: flex-end;
 
                     svg {
-                        width: 20px;
-                        height: 20px;
+                        width: 50px;
+                        height: 50px;
                         fill: $waiting;
-                        position: absolute;
-                        top: 5px;
-                        right: 5px;
                         z-index: 0;
                         // gestion mobile
                         pointer-events: none;

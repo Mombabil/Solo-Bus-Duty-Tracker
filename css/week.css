@@ -394,7 +394,7 @@ body .container footer ul li svg {
 }
 .day .addActivityForm {
   display: grid;
-  grid-template-areas: "title title title" "type time submit";
+  grid-template-areas: "title title title" "type type submit" "time time submit";
   gap: 10px;
   align-items: center;
   font-family: "Inter", sans-serif;
@@ -412,6 +412,8 @@ body .container footer ul li svg {
 }
 .day .addActivityForm .activity-times {
   grid-area: time;
+  display: flex;
+  justify-content: space-between;
 }
 .day .addActivityForm .activity-times input {
   height: 20px;
@@ -421,18 +423,16 @@ body .container footer ul li svg {
   grid-area: submit;
   border: none;
   background: transparent;
-  width: 30px;
-  height: 30px;
   cursor: pointer;
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
 }
 .day .addActivityForm button svg {
-  width: 20px;
-  height: 20px;
+  width: 50px;
+  height: 50px;
   fill: hsl(46, 91%, 50%);
-  position: absolute;
-  top: 5px;
-  right: 5px;
   z-index: 0;
   pointer-events: none;
   touch-action: manipulation;
